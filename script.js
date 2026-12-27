@@ -18,7 +18,7 @@ function renderSteps(){
   let s=steps[lang][step];$("stepCount").textContent=(step+1)+" / 8";$("stepKicker").textContent=t[lang].step+" "+(step+1);$("stepTitle").textContent=s[1];$("stepDescription").textContent=s[2];$("stepImage").src="step-"+(step+1)+".png";$("stepImage").alt=s[1];$("stepNote").hidden=!s[3];$("stepNote").textContent=s[3]||"";$("previous").disabled=step===0;$("next").textContent=step===7?t[lang].done:t[lang].next;
 }
 function renderDocs(){document.querySelectorAll("[data-doc]").forEach(el=>el.textContent=docs[lang][Number(el.dataset.doc)])}
-function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=lang==="ar"?"مسار الاستثمار الرقمي | مدينة عبري الصناعية":"Digital Investment Journey | Ibri Industrial City";document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t[lang][el.dataset.i18n]);document.querySelectorAll("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));$("copyStatus").textContent="";renderSteps();renderDocs()}
+function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title="Ibri-investment";document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t[lang][el.dataset.i18n]);document.querySelectorAll("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));$("copyStatus").textContent="";renderSteps();renderDocs()}
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;persist();render()});
 $("previous").onclick=()=>{if(step>0){step--;renderSteps()}};
 $("next").onclick=()=>{if(step<7){step++;renderSteps()}else document.getElementById("apply").scrollIntoView({behavior:"smooth"})};
@@ -26,7 +26,7 @@ function zoom(){let s=steps[lang][step];$("dialogTitle").textContent=s[1];$("lar
 $("zoom").onclick=zoom;$("imageButton").onclick=zoom;$("closeDialog").onclick=()=>$("imageDialog").close();
 $("imageDialog").addEventListener("click",e=>{if(e.target===$("imageDialog"))$("imageDialog").close()});
 $("copyLink").onclick=async()=>{
- const url="https://3lrzh.github.io/ibri-investment-/";
+ const url="https://ibri-investment.vercel.app/";
  let copied=false;
  try{await navigator.clipboard.writeText(url);copied=true}catch{
  const input=document.createElement("textarea");input.value=url;input.setAttribute("readonly","");input.style.position="fixed";input.style.opacity="0";document.body.append(input);input.select();
