@@ -1,0 +1,57 @@
+/* Two independent entry routes. Uses the approved shared brand and Cairo stylesheet. */
+.hub-page{min-height:100vh;display:flex;flex-direction:column}
+.hub-main{flex:1}
+.hub-hero{background:var(--purple);color:white;padding:50px 0 56px;position:relative;overflow:hidden}
+.hub-hero:after{content:"";position:absolute;inset-inline-end:-155px;top:-245px;width:425px;height:425px;border:1px solid #e59e6d65;transform:rotate(32deg);border-radius:64px;pointer-events:none}
+.hub-hero .wrap{position:relative;z-index:1}
+.hub-hero h1{font-size:clamp(27px,4vw,43px);margin:0;line-height:1.35}
+.hub-hero p{color:#e5dce9;font-size:18px;margin-top:10px}
+.hub-content{padding-block:28px 42px}
+.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:26px}
+.route-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:28px;gap:12px;box-shadow:0 4px 18px #2e1a4708;transition:border-color .15s,box-shadow .15s}
+.route-card:hover{border-color:var(--red);box-shadow:0 7px 24px #2e1a4712}
+.route-symbol{display:grid;place-items:center;width:65px;height:65px;border-radius:15px;background:var(--purple);color:white}
+.route-symbol svg{width:43px;height:43px}
+.permit-route .route-symbol{background:var(--red)}
+.route-card h2{font-size:25px;line-height:1.45;margin-top:3px}
+.route-card p{color:var(--muted);font-size:16px;min-height:45px}
+.route-action{display:block;background:var(--purple);color:#fff;border-radius:9px;padding:10px 18px;font-weight:700;text-align:center;margin-top:auto;min-height:45px}
+.permit-route .route-action{background:var(--red)}
+.route-back{padding-block:12px}
+.route-back a{display:inline-flex;align-items:center;min-height:40px;padding:4px 13px;color:var(--purple);border:1px solid var(--line);border-radius:9px;background:#fff;font-weight:700;font-size:15px}
+.route-back a:hover{text-decoration:underline}
+.service-hero{padding:30px 0 34px}
+.service-hero h1{font-size:clamp(27px,3.5vw,38px)}
+.service-content{display:grid;gap:18px}
+.service-group{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.service-group summary{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 23px;background:var(--purple);color:#fff;cursor:pointer;list-style:none}
+.service-group summary::-webkit-details-marker{display:none}
+.service-group summary h2{font-size:21px;line-height:1.45}
+.disclosure{width:10px;height:10px;border-bottom:2px solid #E59E6D;border-right:2px solid #E59E6D;transform:rotate(45deg);margin-inline-end:5px;flex-shrink:0}
+.service-group[open] .disclosure{transform:rotate(225deg)}
+.service-body{padding:0 22px 8px}
+.service-link{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 0;border-bottom:1px solid var(--line);font-weight:700;min-height:62px}
+.service-link:last-child{border-bottom:0}
+.service-action{display:inline-flex;justify-content:center;align-items:center;padding:8px 14px;background:#f2edf5;color:var(--purple);border-radius:8px;font-size:14px;font-weight:700;white-space:nowrap}
+.service-link:hover .service-action{background:var(--purple);color:#fff}
+.login-note{background:#faf4ed;border-inline-start:4px solid var(--yellow);padding:15px 18px;border-radius:9px;margin:18px 0 5px}
+.login-copy h3{font-size:18px;color:var(--purple);margin-bottom:4px}
+.login-copy p{color:#51495b;font-size:15px;line-height:1.7}
+.note-contacts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:9px}
+.note-contacts a{color:var(--purple);text-decoration:underline;font-size:15px;font-weight:700;overflow-wrap:anywhere;min-height:28px}
+.all-services{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--purple);color:white;border-radius:var(--radius);padding:18px 23px;font-weight:700}
+.all-services .service-action{background:var(--yellow);color:var(--purple)}
+@media(max-width:760px){.hub-hero{padding:32px 0 35px}.hub-content{padding-block:20px 30px}.route-grid{grid-template-columns:1fr;gap:13px}.route-card{padding:20px;gap:10px}.route-card h2{font-size:22px}.route-card p{min-height:0}.route-symbol{width:53px;height:53px}.route-symbol svg{width:36px;height:36px}.route-action{width:100%}.service-hero{padding:24px 0}.service-group summary{padding:15px 16px}.service-group summary h2{font-size:18px}.service-body{padding:0 14px 6px}.service-link{align-items:flex-start;flex-direction:column;gap:8px;padding:14px 0}.service-action{white-space:normal;min-height:39px}.login-note{padding:13px}.all-services{flex-direction:column;align-items:stretch;padding:16px}.note-contacts{display:grid;gap:2px}}
+
+/* Compact page sharing within the existing contact footer. */
+.footer-share{margin-top:12px;display:grid;justify-items:start;gap:8px}
+.share-icon-button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 13px;color:#fff;border:1px solid #ffffff55;border-radius:8px;background:transparent;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
+.share-icon-button svg{color:var(--yellow);flex-shrink:0}
+.share-icon-button:hover,.share-icon-button:focus-visible{background:#ffffff15}
+#shareFeedback{font-size:14px;color:#fff;margin:0;line-height:1.4}
+#shareFeedback:empty{display:none}
+.footer .share-fallback{font-size:14px;overflow-wrap:anywhere;color:#fff}
+.footer .share-fallback[hidden]{display:none}
+.hub-page .route-grid{margin-bottom:0}
+
+.footer .share-icon-button span{color:inherit;font-size:inherit}
